@@ -1,0 +1,46 @@
+# Isi 5 produk contoh. Ganti @password dengan password superuser product-service.
+@pb = http://localhost:8091
+@email = admin@katalogku.id
+@password = GANTI_PASSWORD
+
+### Login superuser
+# @name su
+POST {{pb}}/api/collections/_superusers/auth-with-password
+Content-Type: application/json
+
+{ "identity": "{{email}}", "password": "{{password}}" }
+
+### 1
+POST {{pb}}/api/collections/products/records
+Authorization: {{su.response.body.$.token}}
+Content-Type: application/json
+
+{"title":"Kemeja Batik Parang","description":"Kemeja batik motif parang, bahan katun.","category":"fashion","price":185000,"rating":4.6,"stock":24,"thumbnail":"https://picsum.photos/seed/batik/400/300"}
+
+### 2
+POST {{pb}}/api/collections/products/records
+Authorization: {{su.response.body.$.token}}
+Content-Type: application/json
+
+{"title":"Kopi Arabika Gayo 250g","description":"Biji kopi arabika Gayo, medium roast.","category":"food","price":89000,"rating":4.8,"stock":60,"thumbnail":"https://picsum.photos/seed/kopi/400/300"}
+
+### 3
+POST {{pb}}/api/collections/products/records
+Authorization: {{su.response.body.$.token}}
+Content-Type: application/json
+
+{"title":"Tas Anyaman Rotan","description":"Tas tangan anyaman rotan handmade.","category":"fashion","price":150000,"rating":4.3,"stock":15,"thumbnail":"https://picsum.photos/seed/rotan/400/300"}
+
+### 4
+POST {{pb}}/api/collections/products/records
+Authorization: {{su.response.body.$.token}}
+Content-Type: application/json
+
+{"title":"Sambal Roa Botol","description":"Sambal roa khas Manado, pedas gurih.","category":"food","price":45000,"rating":4.7,"stock":80,"thumbnail":"https://picsum.photos/seed/sambal/400/300"}
+
+### 5
+POST {{pb}}/api/collections/products/records
+Authorization: {{su.response.body.$.token}}
+Content-Type: application/json
+
+{"title":"Sepatu Kanvas Putih","description":"Sepatu kanvas casual unisex.","category":"fashion","price":210000,"rating":4.1,"stock":32,"thumbnail":"https://picsum.photos/seed/sepatu/400/300"}

@@ -1,0 +1,60 @@
+# Ganti sesuai server: localhost / IP server / IP Tailscale
+@baseUrl = http://localhost:8080/api
+# Nilai di bawah diambil otomatis dari hasil request sebelumnya
+@productId = {{list.response.body.$.items[0].id}}
+@token = {{login.response.body.$.token}}
+@userId = {{login.response.body.$.record.id}}
+@favId = {{addfav.response.body.$.id}}
+
+### 1. Cek gateway
+GET {{baseUrl}}/health
+
+### 2. Daftar produk (5 terbaru)
+# @name list
+GET {{baseUrl}}/products?perPage=5&sort=-created
+
+### 3. Cari produk dengan filter PocketBase
+GET {{baseUrl}}/products?filter=title~'kopi'
+
+### 4. Detail produk
+GET {{baseUrl}}/products/{{productId}}
+
+### 5. Daftar akun
+POST {{baseUrl}}/auth/records
+Content-Type: application/json
+
+{
+  "name": "Budi",
+  "email": "budi@itb.ac.id",
+  "password": "rahasia123",
+  "passwordConfirm": "rahasia123"
+}
+
+### 6. Login
+# @name login
+POST {{baseUrl}}/auth/auth-with-password
+Content-Type: application/json
+
+{
+  "identity": "budi@itb.ac.id",
+  "password": "rahasia123"
+}
+
+### 7. Tambah favorit
+# @name addfav
+POST {{baseUrl}}/favorites
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "user": "{{userId}}",
+  "product_id": "{{productId}}"
+}
+
+### 8. Lihat favorit saya
+GET {{baseUrl}}/favorites
+Authorization: Bearer {{token}}
+
+### 9. Hapus favorit
+DELETE {{baseUrl}}/favorites/{{favId}}
+Authorization: Bearer {{token}}
