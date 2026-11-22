@@ -58,3 +58,17 @@ Authorization: Bearer {{token}}
 ### 9. Hapus favorit
 DELETE {{baseUrl}}/favorites/{{favId}}
 Authorization: Bearer {{token}}
+
+### 10. Tambah ulasan produk
+POST {{baseUrl}}/reviews
+Content-Type: application/json
+
+{
+  "product_id": "{{productId}}",
+  "user_id": "{{userId}}",
+  "rating": 5,
+  "comment": "Produk bagus, sesuai deskripsi."
+}
+
+### 11. Lihat ulasan untuk satu produk
+GET {{baseUrl}}/reviews?filter=product_id='{{productId}}'

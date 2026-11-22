@@ -1,0 +1,182 @@
+{
+  "info": {
+    "name": "KatalogKu PocketBase",
+    "description": "Dikonversi langsung dari api.http (9 request uji Bagian B12-B14). Pakai bersama environment Lokal/ServerLAN/Cloudflare.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Cek gateway",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "2. Daftar produk (5 terbaru)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const body = pm.response.json();",
+              "pm.collectionVariables.set('productId', body.items[0].id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/products?perPage=5&sort=-created"
+      }
+    },
+    {
+      "name": "3. Cari produk dengan filter",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/products?filter=title~'kopi'"
+      }
+    },
+    {
+      "name": "4. Detail produk",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/products/{{productId}}"
+      }
+    },
+    {
+      "name": "5. Daftar akun",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/records",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Budi\",\n  \"email\": \"budi@itb.ac.id\",\n  \"password\": \"rahasia123\",\n  \"passwordConfirm\": \"rahasia123\"\n}"
+        }
+      }
+    },
+    {
+      "name": "6. Login",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const body = pm.response.json();",
+              "pm.collectionVariables.set('token', body.token);",
+              "pm.collectionVariables.set('userId', body.record.id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/auth-with-password",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"identity\": \"budi@itb.ac.id\",\n  \"password\": \"rahasia123\"\n}"
+        }
+      }
+    },
+    {
+      "name": "7. Tambah favorit",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const body = pm.response.json();",
+              "pm.collectionVariables.set('favId', body.id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/favorites",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user\": \"{{userId}}\",\n  \"product_id\": \"{{productId}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "8. Lihat favorit saya",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/favorites"
+      }
+    },
+    {
+      "name": "9. Hapus favorit",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/favorites/{{favId}}"
+      }
+    },
+    {
+      "name": "10. Tambah ulasan produk",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/reviews",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"product_id\": \"{{productId}}\",\n  \"user_id\": \"{{userId}}\",\n  \"rating\": 5,\n  \"comment\": \"Produk bagus, sesuai deskripsi.\"\n}"
+        }
+      }
+    },
+    {
+      "name": "11. Lihat ulasan untuk satu produk",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/reviews?filter=product_id=\"{{productId}}\""
+      }
+    }
+  ]
+}
