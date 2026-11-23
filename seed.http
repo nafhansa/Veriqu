@@ -1,6 +1,6 @@
 # Isi 5 produk contoh. Ganti @password dengan password superuser product-service.
 @pb = http://localhost:8091
-@email = admin@katalogku.id
+@email = admin@veriqu.id
 @password = GANTI_PASSWORD
 
 ### Login superuser

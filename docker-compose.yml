@@ -1,7 +1,8 @@
 volumes:
   product_data:        # database & file milik product-service
   account_data:        # database & file milik account-service
-  review_data:          # database & file milik review-service
+  review_data:         # database & file milik review-service
+  signal_data:         # database & file milik signal-service
 
 services:
   product-service:     # PocketBase #1: koleksi products
@@ -15,18 +16,38 @@ services:
   account-service:     # PocketBase #2: users + favorites
     build: ./pocketbase
     restart: unless-stopped
+    environment:
+      INTERNAL_KEY: ${INTERNAL_KEY}
     volumes:
       - account_data:/pb_data
+      - ./pb_hooks/account:/pb_hooks:ro
     ports:
       - "8092:8090"    # dashboard: http://IP_SERVER:8092/_/
 
   review-service:      # PocketBase #3: rating & komentar
     build: ./pocketbase
     restart: unless-stopped
+    environment:
+      INTERNAL_KEY: ${INTERNAL_KEY}
     volumes:
       - review_data:/pb_data
+      - ./pb_hooks/review:/pb_hooks:ro
     ports:
       - "8093:8090"    # dashboard: http://IP_SERVER:8093/_/
+
+  signal-service:      # PocketBase #4: sinyal kualitas produk (read model)
+    build: ./pocketbase
+    restart: unless-stopped
+    environment:
+      INTERNAL_KEY: ${INTERNAL_KEY}
+      SIGNALS_API_KEYS: ${SIGNALS_API_KEYS}
+    volumes:
+      - signal_data:/pb_data
+      - ./pb_hooks/signal:/pb_hooks:ro
+    depends_on:
+      - product-service
+      - account-service
+      - review-service
 
   gateway:             # satu pintu masuk API
     image: nginx:1.28-alpine
@@ -39,3 +60,4 @@ services:
       - product-service
       - account-service
       - review-service
+      - signal-service

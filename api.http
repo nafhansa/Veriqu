@@ -59,16 +59,27 @@ Authorization: Bearer {{token}}
 DELETE {{baseUrl}}/favorites/{{favId}}
 Authorization: Bearer {{token}}
 
-### 10. Tambah ulasan produk
+### 10. Tambah ulasan produk (identitas pengulas diambil dari token)
 POST {{baseUrl}}/reviews
+Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
   "product_id": "{{productId}}",
-  "user_id": "{{userId}}",
   "rating": 5,
   "comment": "Produk bagus, sesuai deskripsi."
 }
 
 ### 11. Lihat ulasan untuk satu produk
 GET {{baseUrl}}/reviews?filter=product_id='{{productId}}'
+
+### 12. Ubah ulasan milik sendiri (milik orang lain: 403)
+PATCH {{baseUrl}}/reviews/{{reviewId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "comment": "Setelah dipakai seminggu, tetap bagus." }
+
+### 13. Sinyal kualitas produk (untuk kelompok mitra)
+GET {{baseUrl}}/signals/products/{{productId}}
+X-API-Key: {{signalsKey}}

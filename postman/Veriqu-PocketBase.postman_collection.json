@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "KatalogKu PocketBase",
+    "name": "Veriqu PocketBase",
     "description": "Dikonversi langsung dari api.http (9 request uji Bagian B12-B14). Pakai bersama environment Lokal/ServerLAN/Cloudflare.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },

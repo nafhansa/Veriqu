@@ -3,9 +3,9 @@
     "id": "pbc_4163081445",
     "listRule": "",
     "viewRule": "",
-    "createRule": "@request.body.user_id != \"\" && @request.body.product_id != \"\"",
-    "updateRule": null,
-    "deleteRule": null,
+    "createRule": "@request.headers.authorization != \"\"",
+    "updateRule": "@request.headers.authorization != \"\"",
+    "deleteRule": "@request.headers.authorization != \"\"",
     "name": "reviews",
     "type": "base",
     "fields": [
@@ -59,9 +59,9 @@
         "hidden": false,
         "id": "number3632866850",
         "max": 5,
-        "min": 0,
+        "min": 1,
         "name": "rating",
-        "onlyInt": false,
+        "onlyInt": true,
         "presentable": false,
         "required": true,
         "system": false,
@@ -83,9 +83,11 @@
         "type": "text"
       }
     ],
-    "indexes": [],
+    "indexes": [
+      "CREATE UNIQUE INDEX idx_reviews_user_product ON reviews (user_id, product_id)"
+    ],
     "created": "2026-11-22 17:36:55.239Z",
-    "updated": "2026-11-22 17:36:55.239Z",
+    "updated": "2026-11-23 02:30:52.732Z",
     "system": false
   }
 ]

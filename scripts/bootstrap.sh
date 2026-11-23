@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Bootstrap koleksi & data contoh KatalogKu. Jalankan di server, dari folder proyek.
+# Bootstrap koleksi & data contoh Veriqu. Jalankan di server, dari folder proyek.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 set -a; source .env; set +a              # butuh SU_EMAIL, SU_PASSWORD
