@@ -1,0 +1,257 @@
+{
+  "keterangan": "Menu dan resep contoh, ditulis tim Veriqu untuk demo. Bukan menu kafe tertentu; harga hanya perkiraan kisaran kafe di Bandung.",
+  "menu": [
+    {
+      "title": "Kopi Susu Gula Aren",
+      "category": "kopi",
+      "price": 25000,
+      "stock": 60,
+      "description": "Espresso, susu segar, dan gula aren cair. Menu wajib hampir di setiap kedai kopi di Bandung.",
+      "recipe": {
+        "porsi": 1,
+        "bahan": ["18 g kopi arabika giling halus (2 shot espresso)", "150 ml susu segar dingin", "25 ml gula aren cair", "Es batu secukupnya"],
+        "langkah": ["Seduh 2 shot espresso.", "Tuang gula aren ke gelas, lalu es batu dan susu.", "Tuang espresso pelan di atasnya, aduk sebelum diminum."]
+      }
+    },
+    {
+      "title": "Es Kopi Pandan",
+      "category": "kopi",
+      "price": 27000,
+      "stock": 40,
+      "description": "Kopi susu dengan sirup pandan buatan sendiri, wangi seperti kue tradisional.",
+      "recipe": {
+        "porsi": 1,
+        "bahan": ["2 shot espresso", "150 ml susu segar", "20 ml sirup pandan (5 lembar daun pandan, 100 g gula, 100 ml air)", "Es batu"],
+        "langkah": ["Rebus daun pandan, gula, dan air 10 menit, saring, dinginkan.", "Isi gelas dengan es, sirup pandan, dan susu.", "Tambahkan espresso di atasnya."]
+      }
+    },
+    {
+      "title": "V60 Java Preanger",
+      "category": "kopi",
+      "price": 30000,
+      "stock": 25,
+      "description": "Seduh manual arabika dari dataran tinggi Priangan, Jawa Barat. Rasa buah dan asam yang ringan.",
+      "recipe": {
+        "porsi": 1,
+        "bahan": ["15 g kopi arabika Java Preanger giling sedang", "250 ml air 92 derajat Celsius", "Kertas saring V60"],
+        "langkah": ["Bilas kertas saring dengan air panas, buang airnya.", "Tuang 30 ml air untuk blooming, tunggu 30 detik.", "Tuang sisa air memutar perlahan sampai total 250 ml dalam 2,5 menit."]
+      }
+    },
+    {
+      "title": "Kopi Tubruk",
+      "category": "kopi",
+      "price": 15000,
+      "stock": 50,
+      "description": "Kopi robusta diseduh langsung bersama ampasnya, disajikan panas di gelas kecil.",
+      "recipe": {
+        "porsi": 1,
+        "bahan": ["12 g kopi robusta giling kasar", "180 ml air mendidih", "1 sdt gula pasir (opsional)"],
+        "langkah": ["Masukkan kopi dan gula ke gelas.", "Tuang air mendidih, aduk sekali.", "Tunggu 3 sampai 4 menit sampai ampas turun."]
+      }
+    },
+    {
+      "title": "Es Kopi Kelapa",
+      "category": "kopi",
+      "price": 26000,
+      "stock": 30,
+      "description": "Espresso dingin dengan air kelapa muda. Segar untuk siang hari di Dago.",
+      "recipe": {
+        "porsi": 1,
+        "bahan": ["2 shot espresso", "200 ml air kelapa muda dingin", "2 sdm daging kelapa muda", "Es batu"],
+        "langkah": ["Masukkan daging kelapa dan es ke gelas.", "Tuang air kelapa.", "Tambahkan espresso, sajikan tanpa diaduk supaya terlihat berlapis."]
+      }
+    },
+    {
+      "title": "Bandrek Susu",
+      "category": "non-kopi",
+      "price": 18000,
+      "stock": 40,
+      "description": "Minuman jahe khas Sunda dengan gula aren dan susu. Cocok untuk malam Lembang yang dingin.",
+      "recipe": {
+        "porsi": 2,
+        "bahan": ["50 g jahe merah, bakar lalu memarkan", "2 batang serai, memarkan", "60 g gula aren", "1 batang kayu manis", "400 ml air", "100 ml susu kental tawar"],
+        "langkah": ["Rebus jahe, serai, kayu manis, dan gula aren dalam air 15 menit.", "Saring, tambahkan susu, panaskan sebentar tanpa mendidih.", "Sajikan selagi hangat."]
+      }
+    },
+    {
+      "title": "Wedang Jahe Sereh",
+      "category": "non-kopi",
+      "price": 16000,
+      "stock": 40,
+      "description": "Jahe, sereh, dan gula batu tanpa susu. Hangat dan ringan.",
+      "recipe": {
+        "porsi": 2,
+        "bahan": ["40 g jahe, iris tipis", "2 batang sereh", "40 g gula batu", "400 ml air"],
+        "langkah": ["Didihkan semua bahan.", "Kecilkan api, rebus 10 menit.", "Saring dan sajikan."]
+      }
+    },
+    {
+      "title": "Teh Tarik",
+      "category": "non-kopi",
+      "price": 20000,
+      "stock": 45,
+      "description": "Teh hitam pekat dan susu kental manis, ditarik sampai berbusa.",
+      "recipe": {
+        "porsi": 1,
+        "bahan": ["2 kantong teh hitam", "200 ml air panas", "30 ml susu kental manis", "20 ml susu evaporasi"],
+        "langkah": ["Seduh teh 5 menit sampai pekat.", "Campur dengan kedua susu.", "Tuang bolak-balik dari ketinggian antara dua gelas 5 kali sampai berbusa."]
+      }
+    },
+    {
+      "title": "Matcha Latte",
+      "category": "non-kopi",
+      "price": 28000,
+      "stock": 35,
+      "description": "Matcha dikocok dengan air hangat lalu dicampur susu. Bisa panas atau dingin.",
+      "recipe": {
+        "porsi": 1,
+        "bahan": ["3 g bubuk matcha", "40 ml air 80 derajat Celsius", "180 ml susu", "10 ml sirup gula (opsional)"],
+        "langkah": ["Ayak matcha, kocok dengan air sampai tidak bergumpal.", "Panaskan atau dinginkan susu sesuai pesanan.", "Tuang susu lalu matcha di atasnya."]
+      }
+    },
+    {
+      "title": "Es Teh Leci",
+      "category": "non-kopi",
+      "price": 20000,
+      "stock": 40,
+      "description": "Teh melati dingin dengan buah leci dan sirupnya.",
+      "recipe": {
+        "porsi": 1,
+        "bahan": ["200 ml teh melati dingin", "3 buah leci kaleng", "30 ml sirup leci kaleng", "Es batu"],
+        "langkah": ["Masukkan leci dan es ke gelas.", "Tuang sirup leci dan teh.", "Aduk dan sajikan."]
+      }
+    },
+    {
+      "title": "Nasi Goreng Kampung",
+      "category": "makanan",
+      "price": 32000,
+      "stock": 25,
+      "description": "Nasi goreng bumbu terasi dengan telur ceplok dan kerupuk.",
+      "recipe": {
+        "porsi": 1,
+        "bahan": ["250 g nasi putih dingin", "3 siung bawang merah", "2 siung bawang putih", "2 cabai merah", "1/2 sdt terasi bakar", "1 sdm kecap manis", "1 butir telur"],
+        "langkah": ["Ulek bawang, cabai, dan terasi.", "Tumis bumbu sampai harum, masukkan nasi dan kecap, aduk rata di api besar.", "Sajikan dengan telur ceplok dan kerupuk."]
+      }
+    },
+    {
+      "title": "Nasi Timbel Mini",
+      "category": "makanan",
+      "price": 35000,
+      "stock": 20,
+      "description": "Nasi dibungkus daun pisang dengan ayam goreng, tahu, tempe, sambal, dan lalapan, gaya Sunda.",
+      "recipe": {
+        "porsi": 1,
+        "bahan": ["200 g nasi hangat", "1 lembar daun pisang", "1 potong ayam ungkep goreng", "1 potong tahu dan 1 potong tempe goreng", "Sambal terasi", "Lalapan: timun, kemangi, kol"],
+        "langkah": ["Bungkus nasi hangat dengan daun pisang, kukus 10 menit supaya wangi.", "Goreng ayam, tahu, dan tempe.", "Tata di piring dengan sambal dan lalapan."]
+      }
+    },
+    {
+      "title": "Indomie Telur Kornet",
+      "category": "makanan",
+      "price": 22000,
+      "stock": 50,
+      "description": "Mi goreng instan dengan telur dan kornet, menu andalan kafe yang buka sampai malam.",
+      "recipe": {
+        "porsi": 1,
+        "bahan": ["1 bungkus mi goreng instan", "1 butir telur", "2 sdm kornet sapi", "1 batang daun bawang"],
+        "langkah": ["Rebus mi 3 menit, tiriskan.", "Tumis kornet dan orak-arik telur.", "Campur mi dengan bumbunya, kornet, dan telur, taburi daun bawang."]
+      }
+    },
+    {
+      "title": "Roti Bakar Bandung",
+      "category": "manis",
+      "price": 25000,
+      "stock": 30,
+      "description": "Roti tebal dibakar dengan mentega, isi cokelat dan keju parut.",
+      "recipe": {
+        "porsi": 1,
+        "bahan": ["2 potong roti tawar tebal", "2 sdm mentega", "2 sdm meses cokelat", "30 g keju cheddar parut", "1 sdm susu kental manis"],
+        "langkah": ["Olesi roti dengan mentega.", "Panggang di teflon sampai kecokelatan.", "Isi meses, keju, dan susu kental manis, potong empat."]
+      }
+    },
+    {
+      "title": "Cireng Rujak",
+      "category": "camilan",
+      "price": 18000,
+      "stock": 40,
+      "description": "Aci digoreng, kenyal di dalam dan renyah di luar, dengan sambal rujak gula merah. Asli Bandung.",
+      "recipe": {
+        "porsi": 2,
+        "bahan": ["200 g tepung tapioka", "150 ml air mendidih", "2 siung bawang putih halus", "1 batang daun bawang", "Garam", "Sambal rujak: 50 g gula merah, 3 cabai rawit, asam jawa"],
+        "langkah": ["Campur tapioka, bawang putih, daun bawang, dan garam.", "Siram air mendidih, aduk sampai bisa dibentuk, pipihkan.", "Goreng di api sedang sampai mengembang, sajikan dengan sambal rujak."]
+      }
+    },
+    {
+      "title": "Batagor Kuah",
+      "category": "camilan",
+      "price": 25000,
+      "stock": 25,
+      "description": "Bakso tahu goreng dengan kuah kaldu, sambal kacang, dan perasan jeruk limau.",
+      "recipe": {
+        "porsi": 2,
+        "bahan": ["150 g ikan tenggiri giling", "100 g tepung tapioka", "4 tahu putih", "4 lembar kulit pangsit", "Bumbu kacang", "500 ml kaldu ayam", "Jeruk limau"],
+        "langkah": ["Campur ikan dan tapioka, isikan ke tahu dan kulit pangsit.", "Goreng sampai keemasan.", "Sajikan dalam kaldu panas dengan bumbu kacang dan perasan jeruk limau."]
+      }
+    },
+    {
+      "title": "Pisang Goreng Keju",
+      "category": "camilan",
+      "price": 20000,
+      "stock": 35,
+      "description": "Pisang kepok goreng tepung dengan keju parut dan susu kental manis.",
+      "recipe": {
+        "porsi": 2,
+        "bahan": ["4 buah pisang kepok matang", "100 g tepung terigu", "120 ml air", "1 sdm gula", "Keju parut dan susu kental manis"],
+        "langkah": ["Belah pisang, celup ke adonan tepung, air, dan gula.", "Goreng sampai renyah.", "Taburi keju dan siram susu kental manis."]
+      }
+    },
+    {
+      "title": "Surabi Oncom",
+      "category": "camilan",
+      "price": 15000,
+      "stock": 30,
+      "description": "Surabi tepung beras dimasak di tungku tanah liat dengan topping oncom pedas, khas Bandung.",
+      "recipe": {
+        "porsi": 4,
+        "bahan": ["150 g tepung beras", "50 g kelapa parut", "250 ml santan", "1/2 sdt garam", "100 g oncom tumis pedas"],
+        "langkah": ["Campur tepung beras, kelapa, santan, dan garam, diamkan 30 menit.", "Panaskan cetakan surabi, tuang adonan.", "Taburi oncom, tutup, masak 5 menit sampai pinggirnya kering."]
+      }
+    },
+    {
+      "title": "Tahu Susu Lembang",
+      "category": "camilan",
+      "price": 20000,
+      "stock": 30,
+      "description": "Tahu lembut dari susu sapi Lembang, digoreng dengan bumbu garam lada.",
+      "recipe": {
+        "porsi": 2,
+        "bahan": ["300 g tahu susu", "1 sdt garam", "1/2 sdt lada", "2 siung bawang putih goreng", "Cabai rawit iris"],
+        "langkah": ["Potong tahu dadu, goreng sebentar sampai kulitnya tipis renyah.", "Tumis bawang putih dan cabai, masukkan tahu.", "Bumbui garam dan lada, aduk cepat."]
+      }
+    },
+    {
+      "title": "Colenak",
+      "category": "manis",
+      "price": 18000,
+      "stock": 25,
+      "description": "Peuyeum (tape singkong) dibakar lalu dicocol kinca gula merah dan kelapa. Namanya singkatan dari dicocol enak.",
+      "recipe": {
+        "porsi": 2,
+        "bahan": ["300 g peuyeum singkong", "100 g gula merah", "100 g kelapa parut", "50 ml air", "1 lembar daun pandan"],
+        "langkah": ["Bakar peuyeum sampai permukaannya kecokelatan.", "Masak gula merah, kelapa, air, dan pandan sampai mengental.", "Sajikan peuyeum dengan kinca kelapa."]
+      }
+    },
+    {
+      "title": "Croissant Mentega",
+      "category": "manis",
+      "price": 24000,
+      "stock": 20,
+      "description": "Croissant berlapis yang dipanggang setiap pagi, disajikan hangat.",
+      "recipe": {
+        "porsi": 8,
+        "bahan": ["500 g tepung protein tinggi", "250 g mentega lapis", "60 g gula", "10 g garam", "10 g ragi instan", "280 ml susu dingin"],
+        "langkah": ["Uleni tepung, gula, garam, ragi, dan susu, simpan di kulkas semalam.", "Lipat mentega ke adonan tiga kali dengan jeda dingin 30 menit.", "Gulung bentuk sabit, kembangkan 2 jam, panggang 200 derajat Celsius selama 18 menit."]
+      }
+    }
+  ]
+}

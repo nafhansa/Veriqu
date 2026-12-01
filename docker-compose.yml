@@ -8,6 +8,8 @@ services:
   product-service:     # PocketBase #1: koleksi products
     build: ./pocketbase
     restart: unless-stopped
+    mem_limit: 256m      # jaga STB tidak hang
+    cpus: 0.5
     volumes:
       - product_data:/pb_data
     ports:
@@ -16,6 +18,8 @@ services:
   account-service:     # PocketBase #2: users + favorites
     build: ./pocketbase
     restart: unless-stopped
+    mem_limit: 256m      # jaga STB tidak hang
+    cpus: 0.5
     environment:
       INTERNAL_KEY: ${INTERNAL_KEY}
     volumes:
@@ -27,6 +31,8 @@ services:
   review-service:      # PocketBase #3: rating & komentar
     build: ./pocketbase
     restart: unless-stopped
+    mem_limit: 256m      # jaga STB tidak hang
+    cpus: 0.5
     environment:
       INTERNAL_KEY: ${INTERNAL_KEY}
     volumes:
@@ -38,6 +44,8 @@ services:
   signal-service:      # PocketBase #4: sinyal kualitas produk (read model)
     build: ./pocketbase
     restart: unless-stopped
+    mem_limit: 256m      # jaga STB tidak hang
+    cpus: 0.5
     environment:
       INTERNAL_KEY: ${INTERNAL_KEY}
       SIGNALS_API_KEYS: ${SIGNALS_API_KEYS}
@@ -52,12 +60,25 @@ services:
   gateway:             # satu pintu masuk API
     image: nginx:1.28-alpine
     restart: unless-stopped
+    mem_limit: 64m      # jaga STB tidak hang
+    cpus: 0.25
     ports:
       - "8080:80"
     volumes:
       - ./gateway/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./docs:/usr/share/nginx/docs:ro
     depends_on:
       - product-service
       - account-service
       - review-service
       - signal-service
+
+  tunnel:              # Cloudflare Tunnel permanen ke gateway (jalankan: docker compose --profile tunnel up -d)
+    image: cloudflare/cloudflared:latest
+    profiles: ["tunnel"]
+    restart: unless-stopped
+    mem_limit: 128m
+    cpus: 0.25
+    command: tunnel --no-autoupdate run --token ${TUNNEL_TOKEN}
+    depends_on:
+      - gateway

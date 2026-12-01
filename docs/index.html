@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Veriqu API</title>
+  <style>
+    body { margin: 0; background: #F7F1E6; }
+    .bar { background: #14263F; color: #fff; padding: 14px 20px; font: 600 15px/1.4 Georgia, serif; }
+    .bar span { color: #C9D3E3; font: 13px system-ui, sans-serif; margin-left: 10px; }
+    .tumpal { height: 7px; background:
+      linear-gradient(135deg, #14263F 50%, transparent 50%) 0 0 / 14px 7px repeat-x,
+      linear-gradient(225deg, #14263F 50%, #9A5B2E 50%) 0 0 / 14px 7px repeat-x; }
+  </style>
+</head>
+<body>
+  <div class="bar">Veriqu API <span>gateway Nginx + 4 service PocketBase</span></div>
+  <div class="tumpal"></div>
+  <redoc spec-url="openapi.yaml"></redoc>
+  <script>
+    document.querySelector('redoc').setAttribute('theme', JSON.stringify({
+      colors: { primary: { main: '#1F3A5F' }, success: { main: '#3F6B4A' }, error: { main: '#A63D2F' } },
+      typography: { headings: { fontFamily: 'Georgia, serif' } },
+      sidebar: { backgroundColor: '#FFFCF6' },
+      rightPanel: { backgroundColor: '#14263F' }
+    }));
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/redoc@2.1.5/bundles/redoc.standalone.js"></script>
+</body>
+</html>

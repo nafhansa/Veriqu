@@ -1,0 +1,320 @@
+openapi: 3.0.3
+info:
+  title: Veriqu API
+  version: 1.0.0
+  description: |
+    Backend Veriqu: empat service PocketBase (katalog menu dan direktori kafe, akun dan
+    favorit, ulasan, sinyal kualitas) di balik satu gateway Nginx, berjalan di STB.
+
+    Menu dan resep adalah data contoh tim Veriqu. Direktori kafe Bandung berasal dari
+    OpenStreetMap (© kontributor OpenStreetMap, ODbL 1.0).
+
+    Endpoint publik tidak butuh kunci. Fitur akun memakai token dari
+    `POST /auth/auth-with-password` yang dikirim pada header `Authorization`.
+    Sinyal kualitas untuk kelompok mitra memakai header `X-API-Key`
+    (satu kunci per kelompok, hanya baca; minta ke tim Veriqu).
+
+    Daftar, filter, dan paging mengikuti sintaks PocketBase:
+    `?page=1&perPage=20&sort=-price&filter=title~'kopi'`.
+servers:
+  - url: https://veriqu.stei.fun/api
+    description: Publik (Cloudflare Tunnel)
+  - url: http://localhost:8080/api
+    description: Lokal di STB
+tags:
+  - name: Gateway
+  - name: Katalog Produk
+  - name: Direktori Kafe
+  - name: Akun
+  - name: Favorit
+  - name: Ulasan
+  - name: Sinyal Kualitas
+components:
+  securitySchemes:
+    token:
+      type: apiKey
+      in: header
+      name: Authorization
+      description: Token dari login (boleh dengan atau tanpa awalan "Bearer ").
+    apiKey:
+      type: apiKey
+      in: header
+      name: X-API-Key
+  parameters:
+    page: { name: page, in: query, schema: { type: integer, default: 1 } }
+    perPage: { name: perPage, in: query, schema: { type: integer, default: 30, maximum: 500 } }
+    sort: { name: sort, in: query, schema: { type: string }, example: '-price' }
+    filter: { name: filter, in: query, schema: { type: string }, example: "title~'kopi'" }
+    id: { name: id, in: path, required: true, schema: { type: string } }
+  schemas:
+    Product:
+      type: object
+      properties:
+        id: { type: string, example: 'b7x2k9...' }
+        title: { type: string, example: Kopi Susu Gula Aren }
+        description: { type: string }
+        category: { type: string, enum: [kopi, non-kopi, makanan, camilan, manis] }
+        price: { type: number, example: 25000, description: Rupiah }
+        rating: { type: number, example: 4.7, description: Rata-rata ulasan }
+        stock: { type: integer, example: 60, description: Porsi tersedia hari ini }
+        thumbnail: { type: string, format: uri }
+        recipe:
+          type: object
+          properties:
+            porsi: { type: integer }
+            bahan: { type: array, items: { type: string } }
+            langkah: { type: array, items: { type: string } }
+    Cafe:
+      type: object
+      properties:
+        id: { type: string }
+        name: { type: string, example: Kopi Mandja }
+        address: { type: string }
+        area: { type: string, example: Coblong, description: Kecamatan }
+        lat: { type: number }
+        lon: { type: number }
+        opening_hours: { type: string, example: 'Mo-Su 08:00-22:00', description: Format opening_hours OSM }
+        cuisine: { type: string }
+        wifi: { type: boolean }
+        outdoor_seating: { type: boolean }
+        takeaway: { type: boolean }
+        halal: { type: boolean }
+        osm_ref: { type: string, example: node/123456 }
+    User:
+      type: object
+      properties:
+        id: { type: string }
+        name: { type: string }
+        email: { type: string, format: email }
+    Favorite:
+      type: object
+      properties:
+        id: { type: string }
+        user: { type: string, description: id pemilik }
+        product_id: { type: string }
+    Review:
+      type: object
+      properties:
+        id: { type: string }
+        product_id: { type: string }
+        user_id: { type: string, description: Diisi server dari token, bukan dari aplikasi }
+        rating: { type: integer, minimum: 1, maximum: 5 }
+        comment: { type: string }
+    Signal:
+      type: object
+      properties:
+        productId: { type: string }
+        reviewCount: { type: integer, nullable: true, description: 'null bila 1 sampai 4' }
+        avgRating: { type: number, nullable: true, description: 'hanya bila ulasan >= 5' }
+        favoriteCount: { type: integer, nullable: true, description: 'null bila 1 sampai 4' }
+        related:
+          type: array
+          items:
+            type: object
+            properties:
+              productId: { type: string }
+              score: { type: number }
+        source: { type: string, example: veriqu }
+        retrievedAt: { type: string, format: date-time }
+    Page:
+      type: object
+      properties:
+        page: { type: integer }
+        perPage: { type: integer }
+        totalItems: { type: integer }
+        totalPages: { type: integer }
+        items: { type: array, items: {} }
+    Error:
+      type: object
+      properties:
+        status: { type: integer }
+        message: { type: string }
+        data: { type: object }
+paths:
+  /health:
+    get:
+      tags: [Gateway]
+      summary: Cek gateway hidup
+      responses:
+        '200':
+          description: OK
+          content: { application/json: { example: { gateway: ok } } }
+  /products:
+    get:
+      tags: [Katalog Produk]
+      summary: Daftar menu (cari, filter, urut, paging)
+      parameters:
+        - $ref: '#/components/parameters/page'
+        - $ref: '#/components/parameters/perPage'
+        - $ref: '#/components/parameters/sort'
+        - $ref: '#/components/parameters/filter'
+      responses:
+        '200':
+          description: Satu halaman produk
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Page'
+                  - properties: { items: { type: array, items: { $ref: '#/components/schemas/Product' } } }
+  /products/{id}:
+    get:
+      tags: [Katalog Produk]
+      summary: Detail menu beserta resep
+      parameters: [{ $ref: '#/components/parameters/id' }]
+      responses:
+        '200': { description: Produk, content: { application/json: { schema: { $ref: '#/components/schemas/Product' } } } }
+        '404': { description: Tidak ditemukan, content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+  /cafes:
+    get:
+      tags: [Direktori Kafe]
+      summary: Daftar kafe di Kota Bandung (data OpenStreetMap)
+      parameters:
+        - $ref: '#/components/parameters/page'
+        - $ref: '#/components/parameters/perPage'
+        - $ref: '#/components/parameters/sort'
+        - name: filter
+          in: query
+          schema: { type: string }
+          example: "area='Coblong' && name~'kopi'"
+      responses:
+        '200':
+          description: Satu halaman kafe
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Page'
+                  - properties: { items: { type: array, items: { $ref: '#/components/schemas/Cafe' } } }
+  /cafes/{id}:
+    get:
+      tags: [Direktori Kafe]
+      summary: Detail kafe
+      parameters: [{ $ref: '#/components/parameters/id' }]
+      responses:
+        '200': { description: Kafe, content: { application/json: { schema: { $ref: '#/components/schemas/Cafe' } } } }
+        '404': { description: Tidak ditemukan }
+  /auth/records:
+    post:
+      tags: [Akun]
+      summary: Daftar akun baru
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example: { name: Sekar, email: sekar@contoh.id, password: rahasia123, passwordConfirm: rahasia123 }
+      responses:
+        '200': { description: Akun dibuat, content: { application/json: { schema: { $ref: '#/components/schemas/User' } } } }
+        '400': { description: Data tidak valid atau email sudah dipakai }
+  /auth/auth-with-password:
+    post:
+      tags: [Akun]
+      summary: Login, mengembalikan token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example: { identity: sekar@contoh.id, password: rahasia123 }
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  token: { type: string }
+                  record: { $ref: '#/components/schemas/User' }
+        '400': { description: Email atau password salah }
+  /favorites:
+    get:
+      tags: [Favorit]
+      summary: Favorit milik sendiri
+      security: [{ token: [] }]
+      parameters:
+        - $ref: '#/components/parameters/page'
+        - $ref: '#/components/parameters/perPage'
+      responses:
+        '200': { description: Satu halaman favorit, content: { application/json: { schema: { $ref: '#/components/schemas/Page' } } } }
+    post:
+      tags: [Favorit]
+      summary: Tambah favorit (satu produk hanya sekali per pengguna)
+      security: [{ token: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example: { user: '<id pengguna yang login>', product_id: '<id produk>' }
+      responses:
+        '200': { description: Tersimpan, content: { application/json: { schema: { $ref: '#/components/schemas/Favorite' } } } }
+        '400': { description: Sudah difavoritkan, atau user bukan pemilik token }
+  /favorites/{id}:
+    delete:
+      tags: [Favorit]
+      summary: Hapus favorit milik sendiri
+      security: [{ token: [] }]
+      parameters: [{ $ref: '#/components/parameters/id' }]
+      responses:
+        '204': { description: Terhapus }
+        '404': { description: Bukan milikmu atau tidak ada }
+  /reviews:
+    get:
+      tags: [Ulasan]
+      summary: Daftar ulasan (butuh login)
+      security: [{ token: [] }]
+      parameters:
+        - $ref: '#/components/parameters/page'
+        - $ref: '#/components/parameters/perPage'
+        - name: filter
+          in: query
+          schema: { type: string }
+          example: "product_id='<id produk>'"
+      responses:
+        '200': { description: Satu halaman ulasan, content: { application/json: { schema: { $ref: '#/components/schemas/Page' } } } }
+    post:
+      tags: [Ulasan]
+      summary: Tulis ulasan (satu per pengguna per produk)
+      description: user_id diabaikan bila dikirim; server mengisinya dari token.
+      security: [{ token: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example: { product_id: '<id produk>', rating: 5, comment: Sesuai deskripsi. }
+      responses:
+        '200': { description: Tersimpan, content: { application/json: { schema: { $ref: '#/components/schemas/Review' } } } }
+        '400': { description: Rating di luar 1 sampai 5, atau sudah pernah mengulas }
+        '401': { description: Token tidak ada atau tidak valid }
+  /reviews/{id}:
+    patch:
+      tags: [Ulasan]
+      summary: Ubah ulasan milik sendiri
+      security: [{ token: [] }]
+      parameters: [{ $ref: '#/components/parameters/id' }]
+      requestBody:
+        content:
+          application/json:
+            example: { comment: Setelah dipakai seminggu, tetap bagus. }
+      responses:
+        '200': { description: Diubah }
+        '403': { description: Bukan pemilik ulasan }
+    delete:
+      tags: [Ulasan]
+      summary: Hapus ulasan milik sendiri
+      security: [{ token: [] }]
+      parameters: [{ $ref: '#/components/parameters/id' }]
+      responses:
+        '204': { description: Terhapus }
+        '403': { description: Bukan pemilik ulasan }
+  /signals/products/{productId}:
+    get:
+      tags: [Sinyal Kualitas]
+      summary: Ringkasan anonim kualitas produk (untuk kelompok mitra)
+      description: Jumlah 1 sampai 4 disembunyikan (null) supaya tidak bisa menunjuk ke satu orang.
+      security: [{ apiKey: [] }]
+      parameters:
+        - { name: productId, in: path, required: true, schema: { type: string } }
+      responses:
+        '200': { description: Ringkasan, content: { application/json: { schema: { $ref: '#/components/schemas/Signal' } } } }
+        '401': { description: X-API-Key tidak ada atau salah }
+        '404': { description: Produk tidak ada }

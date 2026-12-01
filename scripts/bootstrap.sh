@@ -29,11 +29,37 @@ if ! exists "$PRODUCT" "$PT" products; then
       {"name":"price","type":"number","required":true,"min":0},
       {"name":"rating","type":"number","min":0,"max":5},
       {"name":"stock","type":"number","onlyInt":true},
-      {"name":"thumbnail","type":"url"}
+      {"name":"thumbnail","type":"url"},
+      {"name":"recipe","type":"json"}
     ],
     "listRule":"","viewRule":"",
     "createRule":null,"updateRule":null,"deleteRule":null
   }' >/dev/null && echo "products dibuat"
+fi
+
+# --- cafes (product-service): direktori kafe Bandung dari OpenStreetMap, hanya baca
+if ! exists "$PRODUCT" "$PT" cafes; then
+  curl -sf -X POST "$PRODUCT/api/collections" -H "Authorization: $PT" \
+    -H 'Content-Type: application/json' -d '{
+    "name":"cafes","type":"base",
+    "fields":[
+      {"name":"name","type":"text","required":true},
+      {"name":"address","type":"text"},
+      {"name":"area","type":"text"},
+      {"name":"lat","type":"number"},
+      {"name":"lon","type":"number"},
+      {"name":"opening_hours","type":"text"},
+      {"name":"cuisine","type":"text"},
+      {"name":"wifi","type":"bool"},
+      {"name":"outdoor_seating","type":"bool"},
+      {"name":"takeaway","type":"bool"},
+      {"name":"halal","type":"bool"},
+      {"name":"osm_ref","type":"text","required":true}
+    ],
+    "indexes":["CREATE UNIQUE INDEX idx_cafes_osm_ref ON cafes (osm_ref)"],
+    "listRule":"","viewRule":"",
+    "createRule":null,"updateRule":null,"deleteRule":null
+  }' >/dev/null && echo "cafes dibuat"
 fi
 
 # --- favorites (account-service)
@@ -66,29 +92,22 @@ ensure_autodate() { # $1 base, $2 token, $3 collection
   fi
 }
 ensure_autodate "$PRODUCT" "$PT" products
+
+# --- field resep untuk database lama yang dibuat sebelum tema kafe
+if [ "$(curl -sf "$PRODUCT/api/collections/products" -H "Authorization: $PT" | jq '[.fields[].name]|index("recipe")')" = "null" ]; then
+  curl -sf "$PRODUCT/api/collections/products" -H "Authorization: $PT" \
+    | jq '.fields += [{"name":"recipe","type":"json"}]' \
+    | curl -sf -X PATCH "$PRODUCT/api/collections/products" -H "Authorization: $PT" \
+        -H 'Content-Type: application/json' -d @- >/dev/null && echo "field recipe ditambah ke products"
+fi
 ensure_autodate "$ACCOUNT" "$AT" favorites
 
-# --- seed 5 produk bila kosong
-TOTAL=$(curl -sf "$PRODUCT/api/collections/products/records?perPage=1" | jq -r .totalItems)
-if [ "$TOTAL" = "0" ]; then
-  jq -c '.[]' <<'EOF' | while read -r p; do
-[
- {"title":"Kemeja Batik Parang","description":"Kemeja batik motif parang, bahan katun.","category":"fashion","price":185000,"rating":4.6,"stock":24,"thumbnail":"https://picsum.photos/seed/batik/400/300"},
- {"title":"Kopi Arabika Gayo 250g","description":"Biji kopi arabika Gayo, medium roast.","category":"food","price":89000,"rating":4.8,"stock":60,"thumbnail":"https://picsum.photos/seed/kopi/400/300"},
- {"title":"Tas Anyaman Rotan","description":"Tas tangan anyaman rotan handmade.","category":"fashion","price":150000,"rating":4.3,"stock":15,"thumbnail":"https://picsum.photos/seed/rotan/400/300"},
- {"title":"Sambal Roa Botol","description":"Sambal roa khas Manado, pedas gurih.","category":"food","price":45000,"rating":4.7,"stock":80,"thumbnail":"https://picsum.photos/seed/sambal/400/300"},
- {"title":"Sepatu Kanvas Putih","description":"Sepatu kanvas casual unisex.","category":"fashion","price":210000,"rating":4.1,"stock":32,"thumbnail":"https://picsum.photos/seed/sepatu/400/300"}
-]
-EOF
-    curl -sf -X POST "$PRODUCT/api/collections/products/records" -H "Authorization: $PT" \
-      -H 'Content-Type: application/json' -d "$p" >/dev/null
-  done
-  echo "5 produk di-seed"
-fi
+# --- data menu contoh dan direktori kafe
+bash scripts/seed_kafe.sh
 
 # --- export skema ke Git (pb_schema/)
 curl -sf "$PRODUCT/api/collections?perPage=200" -H "Authorization: $PT" \
-  | jq '.items | map(select(.name=="products"))' > pb_schema/product_collections.json
+  | jq '.items | map(select(.name=="products" or .name=="cafes"))' > pb_schema/product_collections.json
 curl -sf "$ACCOUNT/api/collections?perPage=200" -H "Authorization: $AT" \
   | jq '.items | map(select(.name=="favorites"))' > pb_schema/account_collections.json
 echo "selesai"
