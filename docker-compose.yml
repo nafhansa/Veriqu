@@ -82,3 +82,16 @@ services:
     command: tunnel --no-autoupdate run --token ${TUNNEL_TOKEN}
     depends_on:
       - gateway
+
+  origin-tls:          # pendengar https://localhost:1122 di dalam jaringan kontainer tunnel
+    image: nginx:1.28-alpine
+    profiles: ["tunnel"]
+    restart: unless-stopped
+    mem_limit: 64m
+    cpus: 0.25
+    network_mode: "service:tunnel"
+    volumes:
+      - ./gateway/origin-tls.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./certs:/certs:ro
+    depends_on:
+      - tunnel
