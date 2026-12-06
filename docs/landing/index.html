@@ -583,7 +583,7 @@ curl -H "X-API-Key: &lt;kunci-kelompok&gt;" \
       doc.getElementById('turnStill').style.visibility = 'hidden';
       spinReady = true; cur = scrollFrame(); paint(cur);
     };
-    im.src = ASSET + 'cangkir-putar.webp';
+    im.src = ASSET + 'cangkir-putar.webp?v=48';  // versi grid 8x6; ganti angkanya tiap sprite dirender ulang karena aset di-cache 7 hari
     var x0 = null, b0 = 0, lx = 0, lt = 0;
     turn.addEventListener('pointerdown', function (e) { x0 = lx = e.clientX; lt = e.timeStamp; b0 = baseFrame; vel = 0; dragging = true; turn.setPointerCapture(e.pointerId); });
     turn.addEventListener('pointermove', function (e) {
