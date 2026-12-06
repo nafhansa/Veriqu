@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veriqu</title>
+<meta name="description" content="Katalog menu kafe dan direktori kafe Bandung dengan ulasan yang tidak bisa digandakan: satu akun, satu ulasan per menu.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314263F'/%3E%3Cg transform='rotate(45 32 32)' fill='%23F1E3D0'%3E%3Crect x='14' y='14' width='16' height='16' rx='8'/%3E%3Crect x='34' y='14' width='16' height='16' rx='8'/%3E%3Crect x='14' y='34' width='16' height='16' rx='8'/%3E%3Crect x='34' y='34' width='16' height='16' rx='8'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='4' fill='%23C69A3A'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --nila:#1F3A5F; --nila-tua:#14263F; --sogan:#9A5B2E; --prada:#C69A3A;
+    --gading:#F7F1E6; --kertas:#FFFCF6; --tinta:#231C15; --redup:#6B5F52; --garis:#E4D8C5; --bata:#A63D2F;
+    --bg:var(--gading); --card:var(--kertas); --text:var(--tinta); --muted:var(--redup); --line:var(--garis);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#14100C; --card:#1D1812; --text:#F2EADB; --muted:#B6A998; --line:#34291F; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  h1,h2,h3 { font-family: Georgia,"Times New Roman",serif; line-height:1.15; margin:0; }
+  .wrap { width:min(1080px, 100% - 40px); margin-inline:auto; }
+
+  /* pinggiran tumpal, sama seperti di aplikasi */
+  .tumpal { height:10px; background:
+      linear-gradient(135deg, var(--nila-tua) 50%, transparent 50%) 0 0 / 20px 10px repeat-x,
+      linear-gradient(225deg, var(--nila-tua) 50%, var(--sogan) 50%) 0 0 / 20px 10px repeat-x; }
+
+  header.hero { background:var(--nila-tua); color:#fff; position:relative; overflow:hidden; }
+  .nav { display:flex; align-items:center; justify-content:space-between; padding:20px 0; }
+  .brand { display:flex; align-items:center; gap:12px; font:700 22px Georgia,serif; text-decoration:none; }
+  .nav a.link { color:#C9D3E3; text-decoration:none; font-size:14px; margin-left:20px; }
+  .nav a.link:hover { color:#fff; }
+  .heroGrid { display:grid; grid-template-columns:1.25fr .75fr; gap:40px; align-items:center; padding:48px 0 72px; }
+  .kicker { color:var(--prada); font-size:13px; letter-spacing:.14em; text-transform:uppercase; font-weight:600; }
+  h1 { font-size:clamp(2.6rem, 6vw, 4.4rem); margin:14px 0 18px; }
+  .lead { font-size:1.2rem; color:#E3E9F3; max-width:34em; margin:0 0 28px; }
+  .cta { display:flex; flex-wrap:wrap; gap:12px; }
+  .btn { display:inline-block; padding:13px 22px; border-radius:14px; font-weight:700; text-decoration:none; border:1.5px solid transparent; transition:transform .15s; }
+  .btn:hover { transform:translateY(-2px); }
+  .btn.primary { background:var(--prada); color:#1B1306; }
+  .btn.ghost { border-color:rgba(255,255,255,.35); color:#fff; }
+  .heroArt { justify-self:center; opacity:.95; }
+  .heroArt svg { width:min(300px, 60vw); height:auto; }
+
+  section { padding:72px 0; }
+  .eyebrow { color:var(--sogan); font-weight:700; font-size:13px; letter-spacing:.12em; text-transform:uppercase; }
+  @media (prefers-color-scheme: dark) { .eyebrow { color:var(--prada); } }
+  h2 { font-size:clamp(1.8rem, 3.6vw, 2.5rem); margin:8px 0 14px; }
+  .sub { color:var(--muted); max-width:40em; margin:0 0 32px; }
+
+  .stats { display:grid; grid-template-columns:repeat(4, 1fr); gap:16px; margin-top:-44px; position:relative; }
+  .stat { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:22px; box-shadow:0 10px 30px rgba(20,38,63,.10); }
+  .stat b { display:block; font:700 2.3rem Georgia,serif; color:var(--nila); }
+  @media (prefers-color-scheme: dark) { .stat b { color:var(--prada); } }
+  .stat span { color:var(--muted); font-size:.92rem; }
+
+  .rules { display:grid; grid-template-columns:repeat(2, 1fr); gap:18px; }
+  .rule { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:24px; }
+  .rule .no { width:34px; height:34px; border-radius:50%; background:var(--nila); color:#fff; display:grid; place-items:center; font-weight:700; margin-bottom:14px; }
+  .rule h3 { font-size:1.25rem; margin-bottom:8px; }
+  .rule p { margin:0; color:var(--muted); }
+
+  .api { display:grid; grid-template-columns:1fr 1fr; gap:28px; align-items:start; }
+  pre { background:var(--nila-tua); color:#EDE6D8; padding:20px; border-radius:16px; overflow-x:auto; font:13.5px/1.65 ui-monospace,"JetBrains Mono",Menlo,monospace; margin:0; }
+  pre .c { color:#8FA3C0; }
+  table { width:100%; border-collapse:collapse; font-size:.95rem; }
+  td { padding:10px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  td:first-child { font:600 .82rem ui-monospace,Menlo,monospace; color:var(--sogan); white-space:nowrap; width:56px; }
+  td code { font:.88rem ui-monospace,Menlo,monospace; }
+  .pill { font-size:.72rem; padding:2px 8px; border-radius:99px; background:var(--line); color:var(--muted); margin-left:6px; }
+
+  .source { background:var(--nila-tua); color:#fff; border-radius:24px; padding:40px; display:grid; grid-template-columns:1.2fr .8fr; gap:28px; align-items:center; }
+  .source h2 { color:#fff; }
+  .source p { color:#D3DCEA; margin:0 0 10px; }
+  .links { display:flex; flex-direction:column; gap:10px; }
+  .links a { padding:14px 18px; border-radius:14px; border:1.5px solid rgba(255,255,255,.28); text-decoration:none; font-weight:600; display:flex; justify-content:space-between; }
+  .links a:hover { background:rgba(255,255,255,.08); }
+
+  footer { padding:36px 0 48px; color:var(--muted); font-size:.9rem; }
+  footer .row { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
+  .live { display:inline-flex; align-items:center; gap:8px; }
+  .dot { width:9px; height:9px; border-radius:50%; background:#999; }
+  .dot.ok { background:#3F8A57; box-shadow:0 0 0 4px rgba(63,138,87,.18); }
+  .dot.err { background:var(--bata); }
+
+  @media (max-width: 820px) {
+    .heroGrid { grid-template-columns:1fr; padding:32px 0 64px; }
+    .heroArt { display:none; }
+    .stats { grid-template-columns:repeat(2, 1fr); }
+    .rules, .api, .source { grid-template-columns:1fr; }
+    .nav a.link { display:none; }
+    section { padding:56px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition:none !important; scroll-behavior:auto !important; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="/">
+        <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(45 32 32)" fill="#F1E3D0"><rect x="14" y="14" width="16" height="16" rx="8"/><rect x="34" y="14" width="16" height="16" rx="8"/><rect x="14" y="34" width="16" height="16" rx="8"/><rect x="34" y="34" width="16" height="16" rx="8"/></g><circle cx="32" cy="32" r="4" fill="#C69A3A"/></svg>
+        Veriqu
+      </a>
+      <div><a class="link" href="#aturan">Aturan ulasan</a><a class="link" href="#api">API</a><a class="link" href="#sumber">Sumber</a></div>
+    </nav>
+    <div class="heroGrid">
+      <div>
+        <div class="kicker">Menu dan kafe Bandung</div>
+        <h1>Cek ulasan asli sebelum beli.</h1>
+        <p class="lead">Veriqu mengumpulkan menu kafe khas Bandung beserta resepnya, plus direktori kafe di seluruh kota. Satu akun hanya bisa mengulas satu menu sekali, jadi rating yang kamu baca tidak bisa digandakan.</p>
+        <div class="cta">
+          <a class="btn primary" href="/api/docs/">Baca dokumentasi API</a>
+          <a class="btn ghost" href="/api/products?perPage=5&amp;sort=-rating">Coba panggil API</a>
+        </div>
+      </div>
+      <div class="heroArt" aria-hidden="true">
+        <svg viewBox="0 0 300 300"><g transform="rotate(45 150 150)" fill="#F1E3D0"><rect x="52" y="52" width="94" height="94" rx="47" fill-opacity=".95"/><rect x="154" y="52" width="94" height="94" rx="47" fill-opacity=".8"/><rect x="52" y="154" width="94" height="94" rx="47" fill-opacity=".8"/><rect x="154" y="154" width="94" height="94" rx="47" fill-opacity=".95"/></g><circle cx="150" cy="150" r="17" fill="#C69A3A"/></svg>
+      </div>
+    </div>
+  </div>
+  <div class="tumpal"></div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="stats" id="stats">
+      <div class="stat"><b data-k="menu">...</b><span>menu beserta resep</span></div>
+      <div class="stat"><b data-k="kafe">...</b><span>kafe di Kota Bandung</span></div>
+      <div class="stat"><b data-k="rating">...</b><span>rating rata-rata menu</span></div>
+      <div class="stat"><b data-k="status">...</b><span>status API sekarang</span></div>
+    </div>
+  </div>
+
+  <section id="aturan">
+    <div class="wrap">
+      <div class="eyebrow">Kenapa bisa dipercaya</div>
+      <h2>Empat aturan yang dipaksa server</h2>
+      <p class="sub">Aturannya ditulis di server, bukan di aplikasi, jadi tidak bisa dilewati dengan mengubah isi permintaan.</p>
+      <div class="rules">
+        <div class="rule"><div class="no">1</div><h3>Satu akun, satu ulasan</h3><p>Ulasan kedua untuk menu yang sama ditolak server. Rating 1 sampai 5, di luar itu juga ditolak.</p></div>
+        <div class="rule"><div class="no">2</div><h3>Identitas dari token</h3><p>Pengulas ditentukan dari token login, bukan dari data kiriman aplikasi. Mengirim <code>user_id</code> orang lain tidak ada gunanya.</p></div>
+        <div class="rule"><div class="no">3</div><h3>Hanya pemilik yang bisa ubah</h3><p>Mengubah atau menghapus ulasan orang lain dijawab 403, dan pemilik ulasan tidak bisa dipindahkan.</p></div>
+        <div class="rule"><div class="no">4</div><h3>Angka kecil disembunyikan</h3><p>Ringkasan untuk kelompok lain menyembunyikan hitungan 1 sampai 4, karena angka sekecil itu bisa menunjuk ke satu orang.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="api" style="padding-top:0">
+    <div class="wrap">
+      <div class="eyebrow">Untuk pengembang</div>
+      <h2>API terbuka, satu alamat</h2>
+      <p class="sub">Semua service ada di balik satu gateway. Menu, resep, dan kafe bisa dibaca tanpa kunci.</p>
+      <div class="api">
+        <pre><span class="c"># lima menu dengan rating tertinggi</span>
+curl https://veriqu.stei.fun/api/products?perPage=5&amp;sort=-rating
+
+<span class="c"># kafe di Coblong</span>
+curl "https://veriqu.stei.fun/api/cafes?filter=area='Coblong'"
+
+<span class="c"># ringkasan anonim untuk kelompok mitra</span>
+curl -H "X-API-Key: &lt;kunci-kelompok&gt;" \
+  https://veriqu.stei.fun/api/signals/products/&lt;id&gt;</pre>
+        <table>
+          <tr><td>GET</td><td><code>/api/products</code><span class="pill">publik</span><br>Menu, resep, filter dan urut</td></tr>
+          <tr><td>GET</td><td><code>/api/cafes</code><span class="pill">publik</span><br>Direktori kafe Bandung</td></tr>
+          <tr><td>POST</td><td><code>/api/auth/...</code><span class="pill">publik</span><br>Daftar dan login</td></tr>
+          <tr><td>*</td><td><code>/api/favorites</code>, <code>/api/reviews</code><span class="pill">token</span><br>Milik akun yang login</td></tr>
+          <tr><td>GET</td><td><code>/api/signals/...</code><span class="pill">X-API-Key</span><br>Ringkasan untuk kelompok lain</td></tr>
+        </table>
+      </div>
+      <p style="margin-top:20px"><a class="btn primary" href="/api/docs/" style="background:var(--nila);color:#fff">Dokumentasi lengkap (OpenAPI)</a></p>
+    </div>
+  </section>
+
+  <section id="sumber" style="padding-top:0">
+    <div class="wrap">
+      <div class="source">
+        <div>
+          <div class="eyebrow" style="color:var(--prada)">Kode dan data</div>
+          <h2>Dari mana datanya</h2>
+          <p>Menu, harga, dan resep ditulis tim Veriqu sebagai data contoh, bukan menu kafe tertentu. Direktori kafe berasal dari OpenStreetMap, jadi alamat dan jam buka bisa saja sudah berubah di lapangan.</p>
+          <p>Backend berjalan di STB Armbian dengan Docker Compose: empat service PocketBase, satu gateway Nginx, dan Cloudflare Tunnel.</p>
+        </div>
+        <div class="links">
+          <a href="https://github.com/nafhansa/PAWM">Aplikasi mobile <span>↗</span></a>
+          <a href="https://github.com/nafhansa/Kebutuhan-TST">Server dan API <span>↗</span></a>
+          <a href="https://www.openstreetmap.org/copyright">Data kafe, OpenStreetMap <span>↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <div>Dibuat oleh Nafhan Shafy Aulia dan Muhammad Faris Daffa untuk II3140 dan II3160, ITB.</div>
+    <div class="live"><span class="dot" id="dot"></span><span id="liveText">memeriksa API...</span></div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var $ = function (k) { return document.querySelector('[data-k="' + k + '"]'); };
+  var dot = document.getElementById('dot'), live = document.getElementById('liveText');
+  function get(path) { return fetch(path).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+  Promise.all([get('/api/health'), get('/api/products?perPage=100&fields=rating'), get('/api/cafes?perPage=1&fields=id')])
+    .then(function (res) {
+      var items = res[1].items || [], rated = items.filter(function (p) { return p.rating > 0; });
+      var avg = rated.length ? rated.reduce(function (s, p) { return s + p.rating; }, 0) / rated.length : 0;
+      $('menu').textContent = res[1].totalItems;
+      $('kafe').textContent = res[2].totalItems;
+      $('rating').textContent = avg ? avg.toFixed(1) : '-';
+      $('status').textContent = 'Aktif';
+      dot.className = 'dot ok'; live.textContent = 'API aktif';
+    })
+    .catch(function () {
+      ['menu', 'kafe', 'rating'].forEach(function (k) { $(k).textContent = '-'; });
+      $('status').textContent = 'Gangguan';
+      dot.className = 'dot err'; live.textContent = 'API tidak menjawab';
+    });
+})();
+</script>
+</body>
+</html>
