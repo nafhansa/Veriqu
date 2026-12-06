@@ -2,7 +2,7 @@
 
 Menghasilkan:
   cangkir.webp        cangkir kopi bermotif kawung, satu sudut (gambar hero)
-  cangkir-putar.webp  sprite 24 bingkai untuk efek putar saat digeser atau di-scroll
+  cangkir-putar.webp  sprite 48 bingkai (grid 8x6) untuk efek putar saat digeser atau di-scroll
   medali.webp         medali kawung emas (prada) untuk bagian aturan
   og.jpg              pratinjau tautan, dengan flag --og (butuh cangkir.webp)
 
@@ -272,13 +272,16 @@ if __name__ == "__main__" and "--og" not in sys.argv:
     hero = render(scene_cup, cup_albedo, 640, obj_rot=-0.5, **CUP_CAM)
     hero.save(f"{OUT}/cangkir.webp", quality=82, method=6)
     print("cangkir.webp")
-    N, S = 24, 320
-    sheet = Image.new("RGBA", (N * S, S))
+    # 48 bingkai (7,5 derajat per langkah) disusun grid 8x6 supaya tidak
+    # melewati batas lebar WebP; halaman menyilang-pudarkan dua bingkai terdekat
+    N, S, COLS = 48, 320, 8
+    rows = N // COLS
+    sheet = Image.new("RGBA", (COLS * S, rows * S))
     for i in range(N):
         fr = render(scene_cup, cup_albedo, S, obj_rot=-0.5 + i * 2 * np.pi / N, **CUP_CAM)
-        sheet.paste(fr, (i * S, 0))
+        sheet.paste(fr, ((i % COLS) * S, (i // COLS) * S))
         print("bingkai", i + 1, "/", N, flush=True)
-    sheet.save(f"{OUT}/cangkir-putar.webp", quality=72, method=6)
+    sheet.save(f"{OUT}/cangkir-putar.webp", quality=68, method=6)
     medal = render(scene_medal, medal_albedo, 360, cam_pos=(0.0, 0.0, -3.4), target=(0, 0, 0), fov=40, obj_rot=0.35, tilt=-0.25)
     medal.save(f"{OUT}/medali.webp", quality=82, method=6)
     print("medali.webp")
