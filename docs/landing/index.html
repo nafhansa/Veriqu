@@ -206,21 +206,24 @@ curl -H "X-API-Key: &lt;kunci-kelompok&gt;" \
 (function () {
   var $ = function (k) { return document.querySelector('[data-k="' + k + '"]'); };
   var dot = document.getElementById('dot'), live = document.getElementById('liveText');
-  function get(path) { return fetch(path).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
-  Promise.all([get('/api/health'), get('/api/products?perPage=100&fields=rating'), get('/api/cafes?perPage=1&fields=id')])
+  // Dibuka langsung dari berkas (file://) atau dari alamat lain: pakai alamat publik, bukan path relatif.
+  var BASE = /^https?:$/.test(location.protocol) && location.hostname.slice(-8) === 'stei.fun' ? '' :
+             (location.protocol === 'http:' && /^(localhost|127\.|192\.168\.|10\.)/.test(location.hostname) ? '' : 'https://veriqu.stei.fun');
+  function get(path) { return fetch(BASE + path).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+  Promise.all([get('/api/products?perPage=100&fields=rating'), get('/api/cafes?perPage=1&fields=id')])
     .then(function (res) {
-      var items = res[1].items || [], rated = items.filter(function (p) { return p.rating > 0; });
+      var items = res[0].items || [], rated = items.filter(function (p) { return p.rating > 0; });
       var avg = rated.length ? rated.reduce(function (s, p) { return s + p.rating; }, 0) / rated.length : 0;
-      $('menu').textContent = res[1].totalItems;
-      $('kafe').textContent = res[2].totalItems;
+      $('menu').textContent = res[0].totalItems;
+      $('kafe').textContent = res[1].totalItems;
       $('rating').textContent = avg ? avg.toFixed(1) : '-';
       $('status').textContent = 'Aktif';
       dot.className = 'dot ok'; live.textContent = 'API aktif';
     })
     .catch(function () {
       ['menu', 'kafe', 'rating'].forEach(function (k) { $(k).textContent = '-'; });
-      $('status').textContent = 'Gangguan';
-      dot.className = 'dot err'; live.textContent = 'API tidak menjawab';
+      $('status').textContent = 'Tidak terjangkau';
+      dot.className = 'dot err'; live.textContent = 'API tidak terjangkau dari sini';
     });
 })();
 </script>
