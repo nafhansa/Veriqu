@@ -105,7 +105,7 @@ npm test                    # 26 uji, tanpa jaringan
 
 ## Batasan yang perlu diketahui
 
-- **Bentuk jawaban `/wilayah` dan `/pengolah` FlowGanic belum diverifikasi dengan kunci nyata.** Penerjemah membaca field yang disebut di spesifikasi OpenAPI mereka dan toleran terhadap pembungkus umum; setelah kunci ada, cocokkan dengan jawaban asli.
-- **Avela belum punya prakiraan untuk Bandung** (pada 9 Desember 2026: `freshness: unavailable`). Jalur "udara tidak tersedia" adalah yang aktif sekarang; jalur data tersedia diuji dengan jawaban contoh yang bentuknya sama dengan jawaban Avela untuk Pekanbaru.
+- **Kunci FlowGanic untuk Veriqu ditolak (401) pada 9 Desember 2026 pukul 23.20 WIB**, jadi bentuk jawaban `/wilayah` dan `/pengolah` mereka belum bisa diverifikasi. Penerjemahnya membaca field yang disebut di spesifikasi OpenAPI mereka (`id`, `kecamatan`, `pilot`, wilayah yang dilayani) dan toleran terhadap pembungkus umum; setelah kunci yang valid ada, cocokkan dengan jawaban asli. Selama itu layanan memberi peringatan "FlowGanic menolak kunci layanan ini (401)" dan tetap merekomendasikan tanpa penanda peduli sampah.
+- **Data udara Bandung berubah-ubah.** Pada 9 Desember pagi Avela belum punya prakiraan untuk `bandung` (`freshness: unavailable`); pada 23.19 WIB sudah ada (PM2.5 saat ini 89,9 ug/m3, rerata 24 jam 62,8, label "Tidak Sehat"). Kedua jalur diuji: kosong dan tersedia.
 - Jam buka dan WiFi berasal dari OpenStreetMap: hanya 68 dari 277 kafe punya jam buka, dan atribut yang tidak tercatat dianggap tidak diketahui.
 - Menu contoh Veriqu tidak terikat ke kafe tertentu, jadi rekomendasi ini tentang **kafe**, bukan menu.
