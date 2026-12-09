@@ -7,7 +7,7 @@ import { ambilUdara, terjemahUdara } from './avela.js';
 import { ambilWilayah, ambilPengolah, terjemahWilayah } from './flowganic.js';
 import { hariWIB, susun } from './rekomendasi.js';
 
-const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, OPTIONS' };
+const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type, Accept' };
 const json = (badan, status = 200) => new Response(JSON.stringify(badan), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', ...CORS } });
 const galat = (pesan, status) => json({ galat: pesan }, status);
 

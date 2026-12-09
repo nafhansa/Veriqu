@@ -132,3 +132,11 @@ test('hanya GET; health dan rute tak dikenal', async () => {
   await minta('/rekomendasi');
   assert.ok(log.some((l) => l.mitra === 'avela' && l.status === 'ok' && typeof l.ms === 'number'), 'panggilan dicatat');
 });
+
+test('preflight CORS untuk aplikasi (GET dengan Content-Type) diizinkan', async () => {
+  const { handle } = siapkan(normal());
+  const r = await handle(new Request('http://x/rekomendasi', { method: 'OPTIONS' }));
+  assert.equal(r.status, 204);
+  assert.match(r.headers.get('access-control-allow-headers'), /Content-Type/);
+  assert.equal(r.headers.get('access-control-allow-origin'), '*');
+});
