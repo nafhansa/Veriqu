@@ -20,8 +20,9 @@ test('sukses: gabungan Veriqu, Avela, dan FlowGanic, dengan source dan retrieved
   assert.deepEqual(badan.hasil.map((h) => h.cafeId), ['k1', 'k3']); // k2 tutup 18:00, tidak memenuhi
   assert.equal(badan.hasil[0].skor, 85); // 50 + wifi 15 + buka 15 + wilayah pilot 5
   assert.equal(badan.hasil[0].penanda.udara.status, 'baik');
-  assert.equal(badan.hasil[0].penanda.pedulisampah.pengolahAktif, 1);
+  assert.equal(badan.hasil[0].penanda.pedulisampah.pengolahAktif, 4);
   assert.deepEqual(badan.hasil[0].sumber, { veriqu: true, avela: true, flowganic: true });
+  assert.equal(badan.sumber.flowganic.sumberData, 'data_contoh'); // label data contoh FlowGanic diteruskan
   assert.equal(badan.hasil[1].skor, 50); // jam buka belum tercatat -5, wilayah pilot +5
   assert.deepEqual(badan.peringatan, []);
   assert.ok(catatan.every((c) => c.metode === 'GET'), 'hanya GET ke semua pihak');

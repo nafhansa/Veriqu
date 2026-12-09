@@ -10,8 +10,18 @@ export const kafeContoh = {
 export const udaraBaik = { areaId: 'bandung', freshness: 'fresh', ageMinutes: 30, current: { value: 10 }, category: { label: null, mean24h: null } };
 export const udaraBuruk = { areaId: 'bandung', freshness: 'fresh', ageMinutes: 30, current: { value: 90 }, category: { label: null, mean24h: null } };
 export const udaraKosong = { areaId: 'bandung', freshness: 'unavailable', current: null, category: null, ageMinutes: null };
-export const wilayahContoh = { items: [{ id: 'rw05-lebak-siliwangi', nama: 'RW 05 Lebak Siliwangi', kecamatan: 'Coblong', pilot: true }, { id: 'rw01-x', nama: 'RW 01', kecamatan: 'Andir', pilot: false }] };
-export const pengolahContoh = { items: [{ id: 'bsf-lebak', nama: 'BSF Lebak', wilayah: ['rw05-lebak-siliwangi'], aktif: true }] };
+// Bentuk dan isi mengikuti jawaban asli FlowGanic yang diverifikasi pada 9 Desember 2026.
+export const wilayahContoh = { wilayah: [
+  { id: 'rw03-dago', nama: 'RW 03 Dago', kecamatan: 'Coblong', kota: 'Kota Bandung', pilot: false },
+  { id: 'rw05-lebak-siliwangi', nama: 'RW 05 Lebak Siliwangi', kecamatan: 'Coblong', kota: 'Kota Bandung', pilot: true },
+  { id: 'rw07-lebak-gede', nama: 'RW 07 Lebak Gede', kecamatan: 'Coblong', kota: 'Kota Bandung', pilot: false },
+], sumber: 'data_contoh' };
+export const pengolahContoh = { pengolah: [
+  { id: 'bank-sampah-dago', nama: 'Bank Sampah Dago Pojok', kapasitas_kg_per_hari: 150, melayani_wilayah: ['rw03-dago', 'rw05-lebak-siliwangi'], menerima_jenis: ['ANORGANIK'] },
+  { id: 'komposter-coblong', nama: 'Komposter Komunal Coblong', kapasitas_kg_per_hari: 80, melayani_wilayah: ['rw05-lebak-siliwangi'], menerima_jenis: ['ORGANIK'] },
+  { id: 'bsf-lebak', nama: 'Rumah Maggot BSF Lebak Siliwangi', kapasitas_kg_per_hari: 120, melayani_wilayah: ['rw05-lebak-siliwangi', 'rw07-lebak-gede'], menerima_jenis: ['ORGANIK'] },
+  { id: 'tps-residu-coblong', nama: 'TPS Residu Coblong', kapasitas_kg_per_hari: 300, melayani_wilayah: ['rw03-dago', 'rw05-lebak-siliwangi', 'rw07-lebak-gede'], menerima_jenis: ['RESIDU'] },
+], sumber: 'data_contoh' };
 
 const resp = (data, status = 200) => ({ ok: status < 400, status, json: async () => data });
 

@@ -35,9 +35,11 @@ test('jawaban aneh tidak membuat galat', () => {
 test('peta wilayah FlowGanic dan penanda peduli sampah tingkat wilayah', () => {
   const peta = terjemahWilayah(wilayahContoh, pengolahContoh);
   const coblong = peta.get('coblong');
-  assert.equal(coblong.pengolahAktif, 1);
-  assert.equal(pedulisampah(coblong).pengolahAktif, 1);
-  assert.equal(pedulisampah(peta.get('andir')), null); // bukan wilayah pilot
+  assert.equal(coblong.wilayahId, 'rw05-lebak-siliwangi'); // wilayah pilot dipilih, bukan RW 03 yang urutannya lebih dulu
+  assert.equal(coblong.pengolahAktif, 4);
+  assert.equal(coblong.pengolahOrganik, 2);
+  assert.match(pedulisampah(coblong).catatan, /4 pengolah aktif, 2 di antaranya menerima sampah organik/);
+  assert.equal(pedulisampah(peta.get('andir')), null); // kecamatan tanpa wilayah FlowGanic
   assert.equal(pedulisampah(undefined), null);
 });
 test('tanpa data pengolah, wilayah pilot tetap ditandai dengan catatan', () => {

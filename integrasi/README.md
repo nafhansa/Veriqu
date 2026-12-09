@@ -98,14 +98,14 @@ Setiap panggilan ke pihak luar dicatat satu baris JSON (`mitra`, `status`, `ms`,
 cd integrasi
 cp .env.example .env        # isi AVELA_API_KEY dan FLOWGANIC_API_KEY
 node server.js              # Node 18 atau lebih baru, tanpa dependensi
-npm test                    # 26 uji, tanpa jaringan
+npm test                    # 27 uji, tanpa jaringan
 ```
 
 `worker.js` adalah adaptor Cloudflare Workers dengan logika yang sama (`wrangler secret put AVELA_API_KEY`, dst.). Kunci mitra hanya dibaca dari variabel lingkungan atau secret platform; tidak pernah ada di repo atau di aplikasi mobile.
 
 ## Batasan yang perlu diketahui
 
-- **Kunci FlowGanic untuk Veriqu ditolak (401) pada 9 Desember 2026 pukul 23.20 WIB**, jadi bentuk jawaban `/wilayah` dan `/pengolah` mereka belum bisa diverifikasi. Penerjemahnya membaca field yang disebut di spesifikasi OpenAPI mereka (`id`, `kecamatan`, `pilot`, wilayah yang dilayani) dan toleran terhadap pembungkus umum; setelah kunci yang valid ada, cocokkan dengan jawaban asli. Selama itu layanan memberi peringatan "FlowGanic menolak kunci layanan ini (401)" dan tetap merekomendasikan tanpa penanda peduli sampah.
+- **Data FlowGanic berlabel `data_contoh`** (wilayah pilot untuk menguji alur koordinasi, bukan data operasional). Label itu diteruskan di `sumber.flowganic.sumberData`. Bentuk jawaban `/wilayah` dan `/pengolah` sudah diverifikasi dengan kunci nyata pada 9 Desember 2026 dan fixture uji mengikuti jawaban asli. Wilayah saat ini hanya tiga RW di Kecamatan Coblong (satu pilot: RW 05 Lebak Siliwangi), jadi penanda peduli sampah hanya bisa muncul untuk kafe di Coblong.
 - **Data udara Bandung berubah-ubah.** Pada 9 Desember pagi Avela belum punya prakiraan untuk `bandung` (`freshness: unavailable`); pada 23.19 WIB sudah ada (PM2.5 saat ini 89,9 ug/m3, rerata 24 jam 62,8, label "Tidak Sehat"). Kedua jalur diuji: kosong dan tersedia.
 - Jam buka dan WiFi berasal dari OpenStreetMap: hanya 68 dari 277 kafe punya jam buka, dan atribut yang tidak tercatat dianggap tidak diketahui.
 - Menu contoh Veriqu tidak terikat ke kafe tertentu, jadi rekomendasi ini tentang **kafe**, bukan menu.

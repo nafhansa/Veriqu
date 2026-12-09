@@ -1,9 +1,11 @@
 // Klien dan anticorruption layer untuk FlowGanic (pengelolaan sampah). Hanya GET, dan hanya data wilayah dan pengolah.
 // Semua endpoint selain /health butuh X-API-Key.
 //
-// CATATAN: bentuk persis jawaban /wilayah dan /pengolah belum bisa diverifikasi dengan kunci nyata. Penerjemah di bawah
-// membaca field yang disebut di spesifikasi OpenAPI mereka (id, kecamatan, pilot, wilayah yang dilayani) dan toleran
-// terhadap pembungkus umum. Setelah kunci ada, cocokkan dengan jawaban asli dan perbarui contoh di test/.
+// Bentuk jawaban sudah diverifikasi dengan kunci nyata (9 Desember 2026):
+//   /wilayah  -> { wilayah: [{ id, nama, kecamatan, kota, pilot }], sumber: 'data_contoh' }
+//   /pengolah -> { pengolah: [{ id, nama, kapasitas_kg_per_hari, melayani_wilayah: [id], menerima_jenis: ['ORGANIK'|...] }], sumber }
+// Pembaca di bawah tetap toleran terhadap pembungkus dan nama field lama. Data FlowGanic saat ini berlabel
+// "data_contoh" (wilayah pilot untuk menguji alur), dan label itu diteruskan ke jawaban Veriqu.
 import { ambilJson } from './http.js';
 
 const opsi = (cfg, deps) => ({ headers: { 'X-API-Key': cfg.flowKey }, timeoutMs: cfg.timeoutMs, fetchFn: deps.fetchFn });
@@ -26,17 +28,19 @@ export function terjemahWilayah(wilayahRaw, pengolahRaw) {
     const id = w.id || w.wilayah_id || w.kode;
     const kec = huruf(w.kecamatan);
     if (!id || !kec) continue;
-    let aktif = null;
+    let aktif = null; let organik = null;
     if (pengolah) {
-      aktif = pengolah.filter((p) => {
+      const melayani = pengolah.filter((p) => {
         if (p.aktif === false) return false;
-        const lay = p.wilayah || p.wilayah_ids || p.wilayah_dilayani || p.melayani || p.wilayah_id;
+        const lay = p.melayani_wilayah || p.wilayah || p.wilayah_ids || p.wilayah_dilayani || p.melayani || p.wilayah_id;
         return Array.isArray(lay) ? lay.includes(id) : lay === id;
-      }).length;
+      });
+      aktif = melayani.length;
+      organik = melayani.filter((p) => Array.isArray(p.menerima_jenis) && p.menerima_jenis.includes('ORGANIK')).length;
     }
     const pilot = w.pilot === true;
     const lama = peta.get(kec);
-    if (!lama || (pilot && !lama.pilot)) peta.set(kec, { wilayahId: id, nama: w.nama || id, pilot, pengolahAktif: aktif });
+    if (!lama || (pilot && !lama.pilot)) peta.set(kec, { wilayahId: id, nama: w.nama || id, pilot, pengolahAktif: aktif, pengolahOrganik: organik });
   }
   return peta;
 }
@@ -46,7 +50,7 @@ export function terjemahWilayah(wilayahRaw, pengolahRaw) {
 export function pedulisampah(info) {
   if (!info || !info.pilot) return null;
   if (info.pengolahAktif === null) return { wilayah: info.nama, catatan: 'Wilayah pilot FlowGanic (jumlah pengolah belum diketahui).' };
-  return info.pengolahAktif > 0
-    ? { wilayah: info.nama, pengolahAktif: info.pengolahAktif, catatan: `Wilayah pilot FlowGanic dengan ${info.pengolahAktif} pengolah aktif.` }
-    : null;
+  if (info.pengolahAktif <= 0) return null;
+  const organik = info.pengolahOrganik > 0 ? `, ${info.pengolahOrganik} di antaranya menerima sampah organik` : '';
+  return { wilayah: info.nama, pengolahAktif: info.pengolahAktif, pengolahOrganik: info.pengolahOrganik, catatan: `Wilayah pilot FlowGanic dengan ${info.pengolahAktif} pengolah aktif${organik}.` };
 }

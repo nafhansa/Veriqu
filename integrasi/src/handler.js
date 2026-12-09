@@ -77,7 +77,7 @@ export function buatHandler(env = {}, deps = {}) {
     let peta = null;
     if (rWilayah.status === 'fulfilled') {
       peta = terjemahWilayah(rWilayah.value.nilai, rPengolah.status === 'fulfilled' ? rPengolah.value.nilai : null);
-      sumber.flowganic = { status: rWilayah.value.dari === 'cache_lama' ? 'cache_lama' : 'ok', wilayah: peta.size, pengolah: rPengolah.status === 'fulfilled' ? 'ok' : 'gagal' };
+      sumber.flowganic = { status: rWilayah.value.dari === 'cache_lama' ? 'cache_lama' : 'ok', wilayah: peta.size, pengolah: rPengolah.status === 'fulfilled' ? 'ok' : 'gagal', sumberData: (rWilayah.value.nilai && rWilayah.value.nilai.sumber) || null };
       if (rWilayah.value.dari === 'cache_lama') peringatan.push('Data wilayah FlowGanic memakai salinan lama karena FlowGanic tidak menjawab.');
       if (rPengolah.status === 'rejected') peringatan.push('Data pengolah FlowGanic tidak tersedia; penanda peduli sampah hanya berdasar wilayah pilot.');
     } else {
