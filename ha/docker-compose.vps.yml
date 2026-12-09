@@ -1,0 +1,83 @@
+# Salinan siaga Veriqu di VPS. Identik dengan docker-compose.yml di STB, bedanya:
+# tidak ada port publik (semua terikat ke 127.0.0.1), cloudflared dan origin-tls
+# hanya jalan saat failover, dan restart diatur penjaga (ha/vps-*.sh).
+# Dipakai dari /opt/veriqu: docker compose --env-file stack.env -f docker-compose.yml ...
+name: veriqu
+
+x-pb: &pb
+  image: veriqu-pocketbase:ha
+  restart: unless-stopped
+  mem_limit: 256m
+  cpus: 0.5
+
+volumes:
+  product_data:
+  account_data:
+  review_data:
+  signal_data:
+
+services:
+  product-service:
+    <<: *pb
+    build: ./repo/pocketbase
+    volumes:
+      - product_data:/pb_data
+
+  account-service:
+    <<: *pb
+    environment:
+      INTERNAL_KEY: ${INTERNAL_KEY}
+    volumes:
+      - account_data:/pb_data
+      - ./repo/pb_hooks/account:/pb_hooks:ro
+
+  review-service:
+    <<: *pb
+    environment:
+      INTERNAL_KEY: ${INTERNAL_KEY}
+    volumes:
+      - review_data:/pb_data
+      - ./repo/pb_hooks/review:/pb_hooks:ro
+
+  signal-service:
+    <<: *pb
+    environment:
+      INTERNAL_KEY: ${INTERNAL_KEY}
+      SIGNALS_API_KEYS: ${SIGNALS_API_KEYS}
+    volumes:
+      - signal_data:/pb_data
+      - ./repo/pb_hooks/signal:/pb_hooks:ro
+    depends_on: [product-service, account-service, review-service]
+
+  gateway:
+    image: nginx:1.28-alpine
+    restart: unless-stopped
+    mem_limit: 64m
+    cpus: 0.25
+    ports:
+      - "127.0.0.1:18080:80"
+    volumes:
+      - ./repo/gateway/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./repo/docs:/usr/share/nginx/docs:ro
+    depends_on: [product-service, account-service, review-service, signal-service]
+
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    profiles: ["tunnel"]
+    restart: "no"
+    mem_limit: 128m
+    cpus: 0.25
+    command: tunnel --no-autoupdate run --token ${TUNNEL_TOKEN}
+    depends_on: [gateway]
+
+  origin-tls:
+    image: nginx:1.28-alpine
+    profiles: ["tunnel"]
+    restart: "no"
+    mem_limit: 64m
+    cpus: 0.25
+    network_mode: "service:tunnel"
+    volumes:
+      - ./repo/gateway/origin-tls.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./certs:/certs:ro
+    depends_on: [tunnel]

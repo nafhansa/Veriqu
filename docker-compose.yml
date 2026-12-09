@@ -76,7 +76,7 @@ services:
   tunnel:              # Cloudflare Tunnel permanen ke gateway (jalankan: docker compose --profile tunnel up -d)
     image: cloudflare/cloudflared:latest
     profiles: ["tunnel"]
-    restart: unless-stopped
+    restart: "no"        # dijalankan penjaga siaga (ha/stb-ha.sh), supaya tidak bentrok dengan VPS
     mem_limit: 128m
     cpus: 0.25
     command: tunnel --no-autoupdate run --token ${TUNNEL_TOKEN}
@@ -86,7 +86,7 @@ services:
   origin-tls:          # pendengar https://localhost:1122 di dalam jaringan kontainer tunnel
     image: nginx:1.28-alpine
     profiles: ["tunnel"]
-    restart: unless-stopped
+    restart: "no"        # dijalankan penjaga siaga (ha/stb-ha.sh), supaya tidak bentrok dengan VPS
     mem_limit: 64m
     cpus: 0.25
     network_mode: "service:tunnel"
