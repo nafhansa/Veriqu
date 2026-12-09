@@ -54,7 +54,8 @@ if ! exists "$PRODUCT" "$PT" cafes; then
       {"name":"outdoor_seating","type":"bool"},
       {"name":"takeaway","type":"bool"},
       {"name":"halal","type":"bool"},
-      {"name":"osm_ref","type":"text","required":true}
+      {"name":"osm_ref","type":"text","required":true},
+      {"name":"thumbnail","type":"url"}
     ],
     "indexes":["CREATE UNIQUE INDEX idx_cafes_osm_ref ON cafes (osm_ref)"],
     "listRule":"","viewRule":"",
