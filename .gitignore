@@ -4,3 +4,6 @@ backup-*/
 *.log
 .akun_uji
 certs/
+
+integrasi/.env
+integrasi/node_modules/

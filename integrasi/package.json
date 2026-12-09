@@ -1,0 +1,12 @@
+{
+  "name": "veriqu-integrasi",
+  "version": "1.0.0",
+  "description": "Layanan rekomendasi kafe Veriqu yang menggabungkan data Veriqu, Avela (kualitas udara), dan FlowGanic (pengelolaan sampah). Hanya membaca (GET) dari mitra.",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test \"test/*.test.js\""
+  }
+}
