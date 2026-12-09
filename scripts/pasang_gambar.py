@@ -48,6 +48,8 @@ def cek_gambar(urls):
             # alamat acak supaya hasil 404 tidak tersimpan di cache Cloudflare
             sep = '&' if '?' in u else '?'
             req = urllib.request.Request(f'{u}{sep}cek={random.randrange(10**9)}', method='HEAD')
+            # Cloudflare menolak User-Agent bawaan Python (403), jadi pakai UA peramban
+            req.add_header('User-Agent', 'Mozilla/5.0')
             with urllib.request.urlopen(req, timeout=15) as r:
                 if r.status != 200:
                     gagal.append(u)
