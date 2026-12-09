@@ -18,6 +18,7 @@ import argparse
 import getpass
 import json
 import os
+import random
 import sys
 import urllib.error
 import urllib.request
@@ -44,7 +45,9 @@ def cek_gambar(urls):
     gagal = []
     for u in sorted(set(urls)):
         try:
-            req = urllib.request.Request(u, method='HEAD')
+            # alamat acak supaya hasil 404 tidak tersimpan di cache Cloudflare
+            sep = '&' if '?' in u else '?'
+            req = urllib.request.Request(f'{u}{sep}cek={random.randrange(10**9)}', method='HEAD')
             with urllib.request.urlopen(req, timeout=15) as r:
                 if r.status != 200:
                     gagal.append(u)
