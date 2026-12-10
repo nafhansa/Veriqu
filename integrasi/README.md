@@ -109,3 +109,5 @@ npm test                    # 27 uji, tanpa jaringan
 - **Data udara Bandung berubah-ubah.** Pada 9 Desember pagi Avela belum punya prakiraan untuk `bandung` (`freshness: unavailable`); pada 23.19 WIB sudah ada (PM2.5 saat ini 89,9 ug/m3, rerata 24 jam 62,8, label "Tidak Sehat"). Kedua jalur diuji: kosong dan tersedia.
 - Jam buka dan WiFi berasal dari OpenStreetMap: hanya 68 dari 277 kafe punya jam buka, dan atribut yang tidak tercatat dianggap tidak diketahui.
 - Menu contoh Veriqu tidak terikat ke kafe tertentu, jadi rekomendasi ini tentang **kafe**, bukan menu.
+
+Deploy: perubahan di folder ini otomatis memulai ulang kontainer veriqu-integrasi di VPS (scripts/deploy_vps.sh).
